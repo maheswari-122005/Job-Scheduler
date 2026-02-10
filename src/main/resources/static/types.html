@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Types - Job Scheduler</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">JS</div>
+                <h2>JobScheduler</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="definitions.html"><i class="fas fa-layer-group"></i> Job Definitions</a></li>
+                    <li><a href="types.html" class="active"><i class="fas fa-code"></i> Job Types</a></li>
+                    <li><a href="schedules.html"><i class="fas fa-clock"></i> Schedules</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <header>
+                <h1>Job Types</h1>
+                <div class="header-actions">
+                    <button id="createTypeBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Create Job Type
+                    </button>
+                </div>
+            </header>
+
+            <section class="types-list">
+                <div class="table-container">
+                    <table id="typesTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Code</th>
+                                <th>Description</th>
+                                <th>Enabled</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Rows will be populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Create Type -->
+    <div id="createTypeModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create New Job Type</h2>
+            <form id="createTypeForm">
+                <div class="form-group">
+                    <label for="typeCode">Code</label>
+                    <input type="text" id="typeCode" name="code" required placeholder="e.g. EMAIL_SENDER">
+                </div>
+                <div class="form-group">
+                    <label for="typeDesc">Description</label>
+                    <input type="text" id="typeDesc" name="description" required placeholder="Sends an email...">
+                </div>
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="typeEnabled" name="enabled" checked>
+                    <label for="typeEnabled">Enabled</label>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1rem;">
+                    <button type="button" class="btn btn-secondary close-modal-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Type</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
